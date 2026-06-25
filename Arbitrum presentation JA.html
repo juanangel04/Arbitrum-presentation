@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Fast Lane of Ethereum: An Introduction to Arbitrum</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Inter & Poppins Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0b0f19;
+            color: #f8fafc;
+            overflow-x: hidden;
+        }
+        h1, h2, h3 {
+            font-family: 'Poppins', sans-serif;
+        }
+        .slide-container {
+            display: none;
+            min-height: calc(100vh - 80px);
+            opacity: 0;
+            transition: opacity 0.5s ease-in-out;
+            padding: 40px;
+            box-sizing: border-box;
+        }
+        .slide-container.active {
+            display: flex;
+            opacity: 1;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        /* Custom neon border & glow effects */
+        .neon-border {
+            border: 1px solid rgba(43, 225, 194, 0.2);
+            box-shadow: 0 0 15px rgba(43, 225, 194, 0.05);
+        }
+        .neon-glow-blue {
+            text-shadow: 0 0 10px rgba(18, 83, 246, 0.5);
+        }
+        .neon-glow-teal {
+            text-shadow: 0 0 10px rgba(43, 225, 194, 0.5);
+        }
+        /* Scrollbar styling */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0b0f19;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e293b;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #2be1c2;
+        }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen justify-between selection:bg-teal-500 selection:text-slate-900">
+
+    <!-- Navigation / Header Bar -->
+    <header class="h-20 border-b border-slate-800 flex items-center justify-between px-8 bg-slate-950/80 backdrop-blur-md sticky top-0 z-50">
+        <div class="flex items-center gap-3">
+            <svg class="w-8 h-8 text-blue-500 animate-pulse" viewBox="0 0 100 100" fill="currentColor">
+                <circle cx="50" cy="50" r="40" fill="none" stroke="#1253f6" stroke-width="10" />
+                <polygon points="50,25 70,65 30,65" fill="#2be1c2" />
+            </svg>
+            <div>
+                <span class="font-bold tracking-wider text-white">ARBITRUM</span>
+                <span class="text-xs block text-slate-400">Scaling Simplified</span>
+            </div>
+        </div>
+        
+        <!-- Interactive Progress Bar -->
+        <div class="flex-1 max-w-xl mx-12 hidden md:block">
+            <div class="w-full bg-slate-800 h-2 rounded-full overflow-hidden">
+                <div id="progressBar" class="bg-gradient-to-r from-blue-600 to-teal-400 h-full transition-all duration-300" style="width: 11%"></div>
+            </div>
+        </div>
+
+        <div class="flex items-center gap-4">
+            <span class="text-xs bg-slate-800 px-3 py-1.5 rounded-full border border-slate-700 font-mono" id="slideIndicator">Slide 1 of 9</span>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 flex flex-col justify-center max-w-7xl mx-auto w-full relative">
+
+        <!-- Slide 1: Cover Slide -->
+        <div class="slide-container active relative" id="slide1">
+            <div class="max-w-4xl text-left my-auto">
+                <span class="text-blue-500 font-bold font-sans text-sm md:text-base tracking-widest uppercase block mb-3">Blockchain Scaling Demystified</span>
+                <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight leading-none mb-6 text-white">
+                    The Fast Lane of Ethereum:<br>An Introduction to <span class="bg-gradient-to-r from-blue-500 to-teal-400 bg-clip-text text-transparent">Arbitrum</span>
+                </h1>
+                
+
+                <p class="text-slate-300 text-lg md:text-xl font-light leading-relaxed max-w-3xl mb-10">
+                    A highly accessible, beginner-friendly guide to understanding Layer 2 technology, block validation, scalability, and how Arbitrum secures the digital economy.
+                </p>
+                
+                <!-- Highly Prominent Presenter / Academic Info -->
+                <div class="border-t-2 border-slate-800/80 pt-8 mt-4 grid grid-cols-1 md:grid-cols-3 gap-6 max-w-3xl bg-slate-900/40 p-6 rounded-xl border border-slate-800/60">
+                    <div>
+                        <span class="text-xs text-slate-400 block uppercase tracking-wider font-semibold">Presenter</span>
+                        <strong class="text-xl md:text-2xl text-teal-400 font-bold block mt-1">Juan Angel Aguirre López</strong>
+                    </div>
+                    <div>
+                        <span class="text-xs text-slate-400 block uppercase tracking-wider font-semibold">Field of Study</span>
+                        <strong class="text-lg md:text-xl text-white block mt-1">International Business</strong>
+                    </div>
+                    <div>
+                        <span class="text-xs text-slate-400 block uppercase tracking-wider font-semibold">Institution</span>
+                        <strong class="text-lg md:text-xl text-white block mt-1">Universidad Anáhuac Puebla</strong>
+                    </div>
+                </div>
+            </div>
+            <div class="text-slate-500 text-xs flex justify-between items-center mt-6">
+                <span>Use left/right arrows or buttons to navigate</span>
+                <span>Powered by Arbitrum LatAm & L2BEAT Research</span>
+            </div>
+        </div>
+
+        <!-- Slide 2: Simple Introduction to Blockchain -->
+        <div class="slide-container" id="slide2">
+            <div class="max-w-6xl mx-auto w-full my-auto">
+                <span class="text-blue-500 font-bold text-sm uppercase tracking-wider">Step 1: The Foundation</span>
+                <h2 class="text-3xl md:text-4xl font-extrabold text-white mt-1 mb-6">What is a Blockchain? (And Its Big Problem)</h2>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
+                    <div class="space-y-6">
+                        <div class="bg-slate-900/60 p-6 rounded-xl border border-slate-800/80">
+                            <h3 class="text-xl font-bold text-teal-400 mb-2 flex items-center gap-2">
+                                <span class="p-2 bg-teal-500/10 rounded-lg text-teal-400">📖</span>
+                                The Shared Notebook Analogy
+                            </h3>
+                            <p class="text-slate-300 leading-relaxed text-sm md:text-base">
+                                Imagine a shared digital ledger (notebook) that everyone in the network has a copy of. Whenever a transaction happens, everyone writes it down. Once agreed, no page can ever be erased or modified. This makes it incredibly secure and honest.
+                            </p>
+                        </div>
+
+                        <div class="bg-slate-900/60 p-6 rounded-xl border border-slate-800/80">
+                            <h3 class="text-xl font-bold text-red-400 mb-2 flex items-center gap-2">
+                                <span class="p-2 bg-red-500/10 rounded-lg text-red-400">🛑</span>
+                                The Bottleneck: The Toll Booth
+                            </h3>
+                            <p class="text-slate-300 leading-relaxed text-sm md:text-base">
+                                Because everyone has to double-check and agree on every single page, the notebook writes very slowly. Ethereum can only handle about <strong>15 transactions per second</strong>. As more people use it, gas prices skyrocket, and queues grow massive.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Visual Side panel -->
+                    <div class="relative bg-slate-950 rounded-2xl p-8 border border-slate-800 flex flex-col justify-center items-center overflow-hidden">
+                        <div class="absolute -top-10 -right-10 w-40 h-40 bg-red-500/5 rounded-full blur-3xl"></div>
+                        
+                        <!-- Blockchain Visual Representation -->
+                        <div class="flex flex-col gap-4 w-full max-w-xs relative z-10">
+                            <div class="bg-slate-900 p-4 rounded-xl border-l-4 border-blue-500 flex justify-between items-center shadow-lg">
+                                <span class="font-mono text-xs text-slate-400">Block #482,912</span>
+                                <span class="text-green-400 text-xs font-semibold px-2 py-0.5 bg-green-500/10 rounded">Validated</span>
+                            </div>
+                            <div class="flex justify-center my-0.5">
+                                <div class="w-1.5 h-6 bg-slate-800 rounded"></div>
+                            </div>
+                            <div class="bg-slate-900 p-4 rounded-xl border-l-4 border-blue-500 flex justify-between items-center shadow-lg">
+                                <span class="font-mono text-xs text-slate-400">Block #482,913</span>
+                                <span class="text-green-400 text-xs font-semibold px-2 py-0.5 bg-green-500/10 rounded">Validated</span>
+                            </div>
+                            <div class="flex justify-center my-0.5">
+                                <div class="w-1.5 h-6 bg-red-500 animate-pulse rounded"></div>
+                            </div>
+                            <div class="bg-slate-900/40 p-4 rounded-xl border-l-4 border-slate-700 border-dashed flex justify-between items-center">
+                                <span class="font-mono text-xs text-slate-500">Pending TXs Queue</span>
+                                <span class="text-red-400 text-xs font-semibold px-2 py-0.5 bg-red-500/10 rounded animate-bounce">Congested</span>
+                            </div>
+                        </div>
+
+                        <div class="mt-8 text-center">
+                            <span class="text-sm font-semibold text-slate-400 block">Ethereum L1 Live Network State</span>
+                            <p class="text-xs text-slate-500 mt-1">High congestion leads to high "Gas" (transaction) fees.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="text-slate-500 text-xs flex justify-between items-center mt-6">
+                <span>Scale: Understanding Layer 1 Limitations</span>
+                <span>Anáhuac Puebla • International Business</span>
+            </div>
+        </div>
+
+        <!-- Slide 3: What is Arbitrum & Rollups? -->
+        <div class="slide-container" id="slide3">
+            <div class="max-w-6xl mx-auto w-full my-auto">
+                <span class="text-blue-500 font-bold text-sm uppercase tracking-wider">Step 2: The Solution</span>
+                <h2 class="text-3xl md:text-4xl font-extrabold text-white mt-1 mb-6">What is Arbitrum?</h2>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
+                    <!-- Text/Analogy side -->
+                    <div class="space-y-6">
+                        <p class="text-slate-300 leading-relaxed text-base md:text-lg">
+                            <strong>Arbitrum</strong> is a "Layer 2" (L2) scaling solution built on top of Ethereum. Think of it as an extra highway lane built directly above the crowded city roads.
+                        </p>
+
+                        <div class="bg-blue-950/20 p-6 rounded-xl border border-blue-800/30">
+                            <h3 class="text-lg font-bold text-blue-400 mb-2 flex items-center gap-2">
+                                <span class="text-xl">🚌</span> The Shuttle Bus Analogy
+                            </h3>
+                            <p class="text-slate-300 text-sm md:text-base leading-relaxed">
+                                Imagine 100 people want to cross a bridge with a high toll fee ($15 per car). Instead of everyone driving separate cars, they all board a single <strong>shuttle bus (Arbitrum)</strong>.
+                            </p>
+                            <p class="text-slate-300 text-sm md:text-base leading-relaxed mt-2">
+                                The bus drives across the bridge, and the single toll is split among all 100 passengers. Everyone gets across for a fraction of the cost, while keeping the structural safety of the bridge!
+                            </p>
+                        </div>
+
+                        <p class="text-slate-400 text-sm italic">
+                            By bundling transactions together outside of Ethereum and writing them back as a single batch, Arbitrum lowers transaction costs by up to 95%!
+                        </p>
+                    </div>
+
+                    <!-- Visual Comparison Grid -->
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="bg-slate-900/60 p-6 rounded-xl border border-slate-800 flex flex-col items-center justify-center text-center">
+                            <div class="w-12 h-12 rounded-full bg-red-500/10 flex items-center justify-center text-red-400 mb-3 text-xl">
+                                ⛽
+                            </div>
+                            <span class="text-slate-400 text-xs uppercase font-semibold">Ethereum Fee</span>
+                            <span class="text-2xl font-bold text-white mt-1">$5.00 - $50.00</span>
+                            <span class="text-slate-500 text-[10px] mt-1">Per transaction</span>
+                        </div>
+
+                        <div class="bg-slate-900/60 p-6 rounded-xl border border-teal-500/20 flex flex-col items-center justify-center text-center">
+                            <div class="w-12 h-12 rounded-full bg-teal-500/10 flex items-center justify-center text-teal-400 mb-3 text-xl">
+                                ⚡
+                            </div>
+                            <span class="text-slate-400 text-xs uppercase font-semibold">Arbitrum Fee</span>
+                            <span class="text-2xl font-bold text-teal-400 mt-1">&lt; $0.05</span>
+                            <span class="text-slate-500 text-[10px] mt-1">Slashed up to 98%</span>
+                        </div>
+
+                        <div class="bg-slate-900/60 p-6 rounded-xl border border-slate-800 flex flex-col items-center justify-center text-center col-span-2">
+                            <div class="w-12 h-12 rounded-full bg-blue-500/10 flex items-center justify-center text-blue-400 mb-3 text-xl">
+                                🔒
+                            </div>
+                            <span class="text-slate-400 text-xs uppercase font-semibold text-center">Inherited Security</span>
+                            <span class="text-lg font-bold text-white mt-1">Protected by Ethereum L1</span>
+                            <p class="text-slate-400 text-[11px] mt-1 max-w-xs">
+                                Unlike other blockchains, if Arbitrum goes down, your funds are secured by the core Ethereum security model.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="text-slate-500 text-xs flex justify-between items-center mt-6">
+                <span>Architecture: Layer 1 vs Layer 2</span>
+                <span>Anáhuac Puebla • International Business</span>
+            </div>
+        </div>
+
+        <!-- Slide 4: Interactive Visual Simulation - How Arbitrum Works -->
+        <div class="slide-container" id="slide4">
+            <div class="max-w-6xl mx-auto w-full my-auto">
+                <span class="text-blue-500 font-bold text-sm uppercase tracking-wider">Step 3: Mechanics</span>
+                <h2 class="text-3xl md:text-4xl font-extrabold text-white mt-1 mb-4">Rollup Sandbox: See It in Action</h2>
+                <p class="text-slate-300 text-sm md:text-base mb-6 max-w-3xl">
+                    Interact with the simulation below. Submit individual user transactions to the Arbitrum sequencer queue, bundle them together into a "Rollup", and post them securely to Ethereum Layer 1.
+                </p>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+                    <!-- Controls and Queue Simulator -->
+                    <div class="lg:col-span-7 bg-slate-900/60 p-6 rounded-2xl border border-slate-800 flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-center mb-4">
+                                <h3 class="text-lg font-bold text-white">Arbitrum Local Transaction Queue</h3>
+                                <span class="bg-blue-500/10 text-blue-400 text-xs font-mono px-2.5 py-1 rounded-full border border-blue-500/20" id="txCount">0 Transactions</span>
+                            </div>
+                            
+                            <!-- Visual Queue Queue Container -->
+                            <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 min-h-[160px] flex flex-wrap gap-2 content-start transition-all" id="txQueue">
+                                <div class="w-full h-full flex items-center justify-center text-slate-500 text-sm py-12" id="emptyPlaceholder">
+                                    No transactions in queue. Tap "Add Transaction" below to simulate user activity.
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Interactive Actions -->
+                        <div class="grid grid-cols-2 gap-4 mt-6">
+                            <button onclick="addTransaction()" class="bg-blue-600 hover:bg-blue-500 text-white font-semibold py-3 px-4 rounded-xl transition duration-200 shadow-lg shadow-blue-900/20 text-sm md:text-base">
+                                ➕ Add Transaction ($0.03 Gas)
+                            </button>
+                            <button onclick="triggerRollup()" id="rollupBtn" class="bg-teal-500 hover:bg-teal-400 text-slate-950 font-bold py-3 px-4 rounded-xl transition duration-200 disabled:opacity-50 disabled:cursor-not-allowed text-sm md:text-base shadow-lg shadow-teal-500/10" disabled>
+                                📦 Rollup & Push to Ethereum
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Ethereum L1 Status Panel -->
+                    <div class="lg:col-span-5 bg-slate-950/80 rounded-2xl p-6 border border-slate-800 flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-lg font-bold text-white mb-2">Ethereum Layer 1 Settlement</h3>
+                            <p class="text-xs text-slate-400 mb-4">This simulates Ethereum receiving the compressed cryptographic evidence.</p>
+                            
+                            <div class="space-y-3">
+                                <div class="p-3 bg-slate-900 rounded-lg border border-slate-800 flex items-center justify-between">
+                                    <span class="text-xs text-slate-400">Total L1 Gas Cost (Unbundled)</span>
+                                    <span class="font-mono text-xs text-red-400 font-bold" id="unbundledCost">$0.00</span>
+                                </div>
+                                <div class="p-3 bg-slate-900 rounded-lg border border-slate-800 flex items-center justify-between">
+                                    <span class="text-xs text-slate-400">Bundled L1 Gas Cost (Arbitrum)</span>
+                                    <span class="font-mono text-xs text-green-400 font-bold" id="bundledCost">$0.00</span>
+                                </div>
+                                <div class="p-3 bg-teal-500/5 rounded-lg border border-teal-500/10 flex items-center justify-between">
+                                    <span class="text-xs text-teal-300 font-semibold">Your Total Fee Savings</span>
+                                    <span class="font-mono text-sm text-teal-400 font-extrabold" id="savedCost">0%</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- System Notification Widget -->
+                        <div class="mt-4 p-3 bg-slate-900/80 rounded-xl border border-slate-800/80" id="simStatus">
+                            <span class="text-[10px] text-slate-400 uppercase tracking-wider block font-semibold">Sequencer Status</span>
+                            <span class="text-xs text-blue-400 block mt-1" id="simMessage">Waiting for transactions...</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="text-slate-500 text-xs flex justify-between items-center mt-6">
+                <span>Interactive Live Demo: Rollup Compression</span>
+                <span>Anáhuac Puebla • International Business</span>
+            </div>
+        </div>
+
+        <!-- Slide 5: Key Technical Terms Made Simple -->
+        <div class="slide-container" id="slide5">
+            <div class="max-w-6xl mx-auto w-full my-auto">
+                <span class="text-blue-500 font-bold text-sm uppercase tracking-wider">Step 4: Vocabulary</span>
+                <h2 class="text-3xl md:text-4xl font-extrabold text-white mt-1 mb-8">Understanding the Tech (Without the Math)</h2>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Term 1: Rollup -->
+                    <div class="bg-slate-900/60 p-6 rounded-xl border border-slate-800 flex flex-col justify-between hover:border-blue-500/40 transition duration-300">
+                        <div>
+                            <span class="text-2xl mb-3 block">📦</span>
+                            <h3 class="text-lg font-bold text-blue-400 mb-2">Optimistic Rollup</h3>
+                            <p class="text-slate-300 text-xs md:text-sm leading-relaxed">
+                                A scaling framework that "rolls up" (compresses) and assumes transactions are valid by default ("optimistically"). It only checks for errors if challenged.
+                            </p>
+                        </div>
+                        <div class="mt-4 pt-4 border-t border-slate-800/80">
+                            <span class="text-[10px] text-slate-500 uppercase font-mono">Analogy</span>
+                            <p class="text-[11px] text-slate-400">"Innocent until proven guilty" framework.</p>
+                        </div>
+                    </div>
+
+                    <!-- Term 2: Sequencer -->
+                    <div class="bg-slate-900/60 p-6 rounded-xl border border-slate-800 flex flex-col justify-between hover:border-teal-500/40 transition duration-300">
+                        <div>
+                            <span class="text-2xl mb-3 block">🚦</span>
+                            <h3 class="text-lg font-bold text-teal-400 mb-2">The Sequencer</h3>
+                            <p class="text-slate-300 text-xs md:text-sm leading-relaxed">
+                                A high-speed digital traffic controller on Arbitrum that arranges, queues, and executes transactions immediately in real-time.
+                            </p>
+                        </div>
+                        <div class="mt-4 pt-4 border-t border-slate-800/80">
+                            <span class="text-[10px] text-slate-500 uppercase font-mono">Analogy</span>
+                            <p class="text-[11px] text-slate-400">The conductor ordering a queue of boarding passengers.</p>
+                        </div>
+                    </div>
+
+                    <!-- Term 3: Fraud Proofs -->
+                    <div class="bg-slate-900/60 p-6 rounded-xl border border-slate-800 flex flex-col justify-between hover:border-red-500/40 transition duration-300">
+                        <div>
+                            <span class="text-2xl mb-3 block">⚖️</span>
+                            <h3 class="text-lg font-bold text-red-400 mb-2">Fraud Proofs</h3>
+                            <p class="text-slate-300 text-xs md:text-sm leading-relaxed">
+                                A mechanism allowing security validators to challenge dishonest transactions. If any cheating is detected, it gets caught and reversed on Ethereum.
+                            </p>
+                        </div>
+                        <div class="mt-4 pt-4 border-t border-slate-800/80">
+                            <span class="text-[10px] text-slate-500 uppercase font-mono">Analogy</span>
+                            <p class="text-[11px] text-slate-400">The whistle-blowing referee reviewing a video replay.</p>
+                        </div>
+                    </div>
+
+                    <!-- Term 4: Gas Limit -->
+                    <div class="bg-slate-900/60 p-6 rounded-xl border border-slate-800 flex flex-col justify-between hover:border-yellow-500/40 transition duration-300">
+                        <div>
+                            <span class="text-2xl mb-3 block">⛽</span>
+                            <h3 class="text-lg font-bold text-yellow-400 mb-2">Gas Fees</h3>
+                            <p class="text-slate-300 text-xs md:text-sm leading-relaxed">
+                                The fuel system representing computational work. Arbitrum optimizes the code so you consume less "gas," yielding micro-cent costs.
+                            </p>
+                        </div>
+                        <div class="mt-4 pt-4 border-t border-slate-800/80">
+                            <span class="text-[10px] text-slate-500 uppercase font-mono">Analogy</span>
+                            <p class="text-[11px] text-slate-400">Splitting the taxi ride and fuel costs with 100 passengers.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="text-slate-500 text-xs flex justify-between items-center mt-6">
+                <span>Taxonomy: Decoding Blockchain Jargon</span>
+                <span>Anáhuac Puebla • International Business</span>
+            </div>
+        </div>
+
+        <!-- Slide 6: Visual Graphics & Comparison Metrics -->
+        <div class="slide-container" id="slide6">
+            <div class="max-w-6xl mx-auto w-full my-auto">
+                <span class="text-blue-500 font-bold text-sm uppercase tracking-wider">Step 5: Visualizing Data</span>
+                <h2 class="text-3xl md:text-4xl font-extrabold text-white mt-1 mb-8">Performance Comparison: Ethereum L1 vs. Arbitrum L2</h2>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                    <!-- Custom Interactive Comparison Charts -->
+                    <div class="bg-slate-900/60 p-6 rounded-2xl border border-slate-800 space-y-8">
+                        <div>
+                            <div class="flex justify-between items-center mb-2">
+                                <span class="text-sm font-semibold text-slate-300">Transaction Speed (Transactions Per Second)</span>
+                                <span class="text-xs text-slate-500">Higher is better</span>
+                            </div>
+                            
+                            <!-- Speed Chart -->
+                            <div class="space-y-3">
+                                <div class="relative">
+                                    <div class="flex items-center justify-between text-xs text-slate-400 mb-1 font-mono">
+                                        <span>Ethereum L1</span>
+                                        <span class="font-bold text-white">~ 15 TPS</span>
+                                    </div>
+                                    <div class="w-full bg-slate-950 h-6 rounded-md overflow-hidden border border-slate-800">
+                                        <div class="bg-red-500 h-full rounded-md" style="width: 2%"></div>
+                                    </div>
+                                </div>
+
+                                <div class="relative">
+                                    <div class="flex items-center justify-between text-xs text-slate-400 mb-1 font-mono">
+                                        <span>Arbitrum L2</span>
+                                        <span class="font-bold text-teal-400">~ 2,000+ TPS</span>
+                                    </div>
+                                    <div class="w-full bg-slate-950 h-6 rounded-md overflow-hidden border border-slate-800">
+                                        <div class="bg-gradient-to-r from-blue-500 to-teal-400 h-full rounded-md animate-pulse" style="width: 100%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between items-center mb-2">
+                                <span class="text-sm font-semibold text-slate-300">Average Transaction Fee (USD)</span>
+                                <span class="text-xs text-slate-500">Lower is better</span>
+                            </div>
+                            
+                            <!-- Fee Chart -->
+                            <div class="space-y-3">
+                                <div class="relative">
+                                    <div class="flex items-center justify-between text-xs text-slate-400 mb-1 font-mono">
+                                        <span>Ethereum L1</span>
+                                        <span class="font-bold text-red-400">$8.50 average</span>
+                                    </div>
+                                    <div class="w-full bg-slate-950 h-6 rounded-md overflow-hidden border border-slate-800">
+                                        <div class="bg-red-500/80 h-full rounded-md" style="width: 90%"></div>
+                                    </div>
+                                </div>
+
+                                <div class="relative">
+                                    <div class="flex items-center justify-between text-xs text-slate-400 mb-1 font-mono">
+                                        <span>Arbitrum L2</span>
+                                        <span class="font-bold text-teal-400">&lt; $0.05 average</span>
+                                    </div>
+                                    <div class="w-full bg-slate-950 h-6 rounded-md overflow-hidden border border-slate-800">
+                                        <div class="bg-teal-400 h-full rounded-md" style="width: 2%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Narrative analysis -->
+                    <div class="space-y-6">
+                        <div class="bg-slate-950 p-6 rounded-2xl border border-slate-800">
+                            <h3 class="text-xl font-bold text-white mb-2">Key Insights</h3>
+                            <p class="text-slate-300 text-sm md:text-base leading-relaxed">
+                                According to real-time scaling analytical platforms like <strong>L2BEAT</strong>, Layer 2 networks now execute up to 5-10 times more daily transactions than the Ethereum mainnet.
+                            </p>
+                            <ul class="mt-4 space-y-3 text-slate-300 text-xs md:text-sm">
+                                <li class="flex items-start gap-2">
+                                    <span class="text-teal-400">✔️</span>
+                                    <span><strong>95%+ Cost Savings:</strong> Users bypass mainnet bidding wars.</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-teal-400">✔️</span>
+                                    <span><strong>Instant Finality:</strong> Actions feel immediate (like checking out on Amazon) rather than waiting minutes.</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-teal-400">✔️</span>
+                                    <span><strong>Secured Security:</strong> Settlement proof is mathematically pinned to Ethereum.</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="text-slate-500 text-xs flex justify-between items-center mt-6">
+                <span>Analytics: Performance and Scalability Metrics</span>
+                <span>Anáhuac Puebla • International Business</span>
+            </div>
+        </div>
+
+        <!-- Slide 7: Benefits for Users & Developers -->
+        <div class="slide-container" id="slide7">
+            <div class="max-w-6xl mx-auto w-full my-auto">
+                <span class="text-blue-500 font-bold text-sm uppercase tracking-wider">Step 6: Ecosystem Value</span>
+                <h2 class="text-3xl md:text-4xl font-extrabold text-white mt-1 mb-8">Why Arbitrum Wins: Benefits for All</h2>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <!-- Users Benefits -->
+                    <div class="bg-gradient-to-br from-slate-900 to-slate-950 p-8 rounded-2xl border border-slate-800 hover:border-blue-500/20 transition duration-300 relative overflow-hidden">
+                        <div class="absolute -top-12 -right-12 w-32 h-32 bg-blue-500/5 rounded-full blur-2xl"></div>
+                        <span class="text-3xl mb-4 block">👥</span>
+                        <h3 class="text-2xl font-bold text-blue-400 mb-4">For Everyday Users</h3>
+                        
+                        <ul class="space-y-4 text-slate-300 text-sm md:text-base">
+                            <li class="flex items-start gap-3">
+                                <span class="text-blue-500 font-bold">01.</span>
+                                <div>
+                                    <strong class="text-white">Frictionless Experience:</strong>
+                                    <p class="text-slate-400 text-xs mt-0.5">Micro-cent gas fees allow Web3 apps to subsidize costs or operate frictionlessly.</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="text-blue-500 font-bold">02.</span>
+                                <div>
+                                    <strong class="text-white">DeFi & NFTs accessible to all:</strong>
+                                    <p class="text-slate-400 text-xs mt-0.5">Trade, yield-farm, or mint NFTs for cents rather than spending $30+ on mainnet.</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="text-blue-500 font-bold">03.</span>
+                                <div>
+                                    <strong class="text-white">Zero Trust Compromise:</strong>
+                                    <p class="text-slate-400 text-xs mt-0.5">Your money is safe on Ethereum even if Arbitrum's off-chain infrastructure encounters issues.</p>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Developers Benefits -->
+                    <div class="bg-gradient-to-br from-slate-900 to-slate-950 p-8 rounded-2xl border border-slate-800 hover:border-teal-500/20 transition duration-300 relative overflow-hidden">
+                        <div class="absolute -top-12 -right-12 w-32 h-32 bg-teal-500/5 rounded-full blur-2xl"></div>
+                        <span class="text-3xl mb-4 block">💻</span>
+                        <h3 class="text-2xl font-bold text-teal-400 mb-4">For Developers</h3>
+                        
+                        <ul class="space-y-4 text-slate-300 text-sm md:text-base">
+                            <li class="flex items-start gap-3">
+                                <span class="text-teal-400 font-bold">01.</span>
+                                <div>
+                                    <strong class="text-white">EVM Compatibility:</strong>
+                                    <p class="text-slate-400 text-xs mt-0.5">Fully compatible with Ethereum Virtual Machine. Developers can deploy existing dApps with zero code changes.</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="text-teal-400 font-bold">02.</span>
+                                <div>
+                                    <strong class="text-white">Rich Tooling:</strong>
+                                    <p class="text-slate-400 text-xs mt-0.5">Works natively out-of-the-box with MetaMask, Hardhat, Foundry, Remix, and standard Ethereum tools.</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="text-teal-400 font-bold">03.</span>
+                                <div>
+                                    <strong class="text-white">Massive Audience Network:</strong>
+                                    <p class="text-slate-400 text-xs mt-0.5">Instantly tap into billions of dollars in TVL (Total Value Locked) and a highly active community.</p>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="text-slate-500 text-xs flex justify-between items-center mt-6">
+                <span>Value Proposition: Target Demographics</span>
+                <span>Anáhuac Puebla • International Business</span>
+            </div>
+        </div>
+
+        <!-- Slide 8: Future Developments (Arbitrum Stylus) -->
+        <div class="slide-container" id="slide8">
+            <div class="max-w-6xl mx-auto w-full my-auto">
+                <span class="text-blue-500 font-bold text-sm uppercase tracking-wider">Step 7: The Future</span>
+                <h2 class="text-3xl md:text-4xl font-extrabold text-white mt-1 mb-6">Upcoming Innovation: Arbitrum Stylus</h2>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                    <div class="space-y-6">
+                        <p class="text-slate-300 text-base md:text-lg leading-relaxed">
+                            Historically, building dApps on Ethereum required writing code in **Solidity**—a language limited to web3 developers. 
+                        </p>
+                        <p class="text-slate-300 text-base md:text-lg leading-relaxed">
+                            Arbitrum's next giant leap is called <strong>Stylus</strong>. It changes the paradigm entirely by allowing programmers to write smart contracts using standard programming languages.
+                        </p>
+
+                        <!-- Stylus highlights -->
+                        <div class="grid grid-cols-3 gap-4">
+                            <div class="bg-slate-900/80 p-4 rounded-xl border border-slate-800 text-center">
+                                <span class="text-2xl block mb-1">🦀</span>
+                                <span class="text-xs text-white font-semibold">Rust</span>
+                            </div>
+                            <div class="bg-slate-900/80 p-4 rounded-xl border border-slate-800 text-center">
+                                <span class="text-2xl block mb-1">🔧</span>
+                                <span class="text-xs text-white font-semibold">C++</span>
+                            </div>
+                            <div class="bg-slate-900/80 p-4 rounded-xl border border-slate-800 text-center">
+                                <span class="text-2xl block mb-1">⚡</span>
+                                <span class="text-xs text-white font-semibold">WASM</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Multi-language impact container -->
+                    <div class="bg-slate-950 p-8 rounded-2xl border border-slate-800 space-y-6">
+                        <h3 class="text-xl font-bold text-teal-400">Expanding the Developer Pool</h3>
+                        <p class="text-slate-400 text-xs md:text-sm leading-relaxed">
+                            By letting builders use modern languages, Arbitrum is bridging the gap between traditional Web2 software developers and Web3.
+                        </p>
+                        
+                        <div class="space-y-4">
+                            <div>
+                                <div class="flex justify-between items-center text-xs text-slate-400 mb-1">
+                                    <span>Global Solidity Developers (Web3)</span>
+                                    <span class="font-bold text-slate-300">~ 30,000 developers</span>
+                                </div>
+                                <div class="w-full bg-slate-900 h-3 rounded-full overflow-hidden">
+                                    <div class="bg-blue-500 h-full" style="width: 5%"></div>
+                                </div>
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between items-center text-xs text-slate-400 mb-1">
+                                    <span>Global Rust & C++ Developers (Web2 + Web3)</span>
+                                    <span class="font-bold text-teal-400">~ 10,000,000+ developers</span>
+                                </div>
+                                <div class="w-full bg-slate-900 h-3 rounded-full overflow-hidden">
+                                    <div class="bg-teal-400 h-full" style="width: 100%"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <p class="text-[11px] text-slate-500 italic mt-2">
+                            This expansion acts as a massive catalyst, fostering game developers, enterprise database solutions, and financial apps to migrate on-chain.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="text-slate-500 text-xs flex justify-between items-center mt-6">
+                <span>Innovation Roadmap: Multi-language Execution Environment</span>
+                <span>Anáhuac Puebla • International Business</span>
+            </div>
+        </div>
+
+        <!-- Slide 9: Conclusion, Reflection, and Discussion -->
+        <div class="slide-container" id="slide9">
+            <div class="max-w-6xl mx-auto w-full my-auto">
+                <span class="text-blue-500 font-bold text-sm uppercase tracking-wider">Step 8: Final Reflection</span>
+                <h2 class="text-3xl md:text-4xl font-extrabold text-white mt-1 mb-6">Conclusion & Engaging Discussion</h2>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                    <!-- Final reflection statement -->
+                    <div class="space-y-6 flex flex-col justify-center">
+                        <div class="border-l-4 border-teal-400 pl-6 space-y-4">
+                            <h3 class="text-2xl font-bold text-white tracking-tight">Scaling Freedom</h3>
+                            <p class="text-slate-300 text-sm md:text-lg leading-relaxed font-light">
+                                Arbitrum isn't just a technical fix for Ethereum; it is a global economic gateway. By lowering barrier costs from tens of dollars to sub-cents, it ensures that anyone—regardless of geography or income—can access open, transparent, trustless financial systems.
+                            </p>
+                        </div>
+                        
+                        <p class="text-slate-400 text-xs md:text-sm">
+                            As traditional assets transition to digital rails, scalable Layer 2 architectures like Arbitrum will act as the foundational pipeline supporting international business and decentralized finance in the decades to come.
+                        </p>
+                    </div>
+
+                    <!-- Interactive Discussion Questions -->
+                    <div class="bg-slate-900/60 p-8 rounded-2xl border border-slate-800 space-y-6">
+                        <h3 class="text-xl font-bold text-teal-400 flex items-center gap-2">
+                            💬 Let's Discuss!
+                        </h3>
+                        <p class="text-slate-300 text-xs md:text-sm">
+                            Use these tailored questions to encourage your audience to ponder about the implications of layer 2 scaling:
+                        </p>
+
+                        <div class="space-y-4">
+                            <div class="p-4 bg-slate-950 rounded-xl border border-slate-800/80 text-xs md:text-sm hover:border-blue-500/20 transition duration-200">
+                                <strong class="text-white block mb-1">1. Economic Barriers</strong>
+                                <p class="text-slate-400">If digital transaction costs are high, does crypto fail its goal of financial inclusion? How does Arbitrum fix this?</p>
+                            </div>
+                            <div class="p-4 bg-slate-950 rounded-xl border border-slate-800/80 text-xs md:text-sm hover:border-teal-500/20 transition duration-200">
+                                <strong class="text-white block mb-1">2. Scalability vs Security</strong>
+                                <p class="text-slate-400">Would you feel comfortable storing your life savings on a speed-optimized layer, or do you prefer settlement on Ethereum L1?</p>
+                            </div>
+                            <div class="p-4 bg-slate-950 rounded-xl border border-slate-800/80 text-xs md:text-sm hover:border-yellow-500/20 transition duration-200">
+                                <strong class="text-white block mb-1">3. The International Business Scope</strong>
+                                <p class="text-slate-400">How can low-cost blockchain smart contracts optimize global supply chains and multi-party imports/exports?</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="text-slate-500 text-xs flex justify-between items-center mt-6">
+                <span>The End • Q&A Session</span>
+                <span>Universidad Anáhuac Puebla • Juan Angel Aguirre López</span>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Presentation Controls Bar -->
+    <footer class="h-20 border-t border-slate-800 bg-slate-950/80 backdrop-blur-md flex items-center justify-between px-8 sticky bottom-0 z-50">
+        <div class="text-slate-400 text-xs hidden sm:block">
+            Presenter: <span class="text-white font-semibold">Juan Angel Aguirre López</span>
+        </div>
+        
+        <!-- Controls -->
+        <div class="flex items-center gap-4 mx-auto sm:mx-0">
+            <button onclick="changeSlide(-1)" class="p-3 bg-slate-900 hover:bg-slate-800 text-slate-300 hover:text-white rounded-xl border border-slate-800 hover:border-slate-700 transition duration-200 flex items-center justify-center font-bold" id="prevBtn">
+                ← Previous
+            </button>
+            
+            <button onclick="changeSlide(1)" class="py-3 px-6 bg-blue-600 hover:bg-blue-500 text-white font-bold rounded-xl transition duration-200 flex items-center justify-center shadow-lg shadow-blue-950/40" id="nextBtn">
+                Next Slide →
+            </button>
+        </div>
+
+        <div class="text-slate-400 text-xs hidden sm:block">
+            College: <span class="text-teal-400 font-semibold">Anáhuac Puebla</span>
+        </div>
+    </footer>
+
+    <script>
+        // Slideshow Navigation Logic
+        let currentSlide = 1;
+        const totalSlides = 9;
+
+        function updateSlide() {
+            // Hide all slides
+            for (let i = 1; i <= totalSlides; i++) {
+                const slide = document.getElementById('slide' + i);
+                if (slide) {
+                    slide.classList.remove('active');
+                }
+            }
+            
+            // Show active slide
+            const activeSlide = document.getElementById('slide' + currentSlide);
+            if (activeSlide) {
+                activeSlide.classList.add('active');
+            }
+
+            // Update Header slide indicator and progress bar
+            document.getElementById('slideIndicator').innerText = `Slide ${currentSlide} of ${totalSlides}`;
+            const progressPercentage = (currentSlide / totalSlides) * 100;
+            document.getElementById('progressBar').style.width = progressPercentage + '%';
+
+            // Enable / Disable previous/next buttons
+            document.getElementById('prevBtn').disabled = (currentSlide === 1);
+            if (currentSlide === totalSlides) {
+                document.getElementById('nextBtn').innerText = "Restart ↺";
+            } else {
+                document.getElementById('nextBtn').innerText = "Next Slide →";
+            }
+        }
+
+        function changeSlide(direction) {
+            currentSlide += direction;
+            if (currentSlide > totalSlides) {
+                currentSlide = 1; // Restart loop
+            } else if (currentSlide < 1) {
+                currentSlide = totalSlides;
+            }
+            updateSlide();
+        }
+
+        // Add keyboard listener
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'ArrowRight' || event.key === ' ') {
+                changeSlide(1);
+            } else if (event.key === 'ArrowLeft') {
+                changeSlide(-1);
+            }
+        });
+
+        // Initialize slideshow on load
+        window.onload = function() {
+            updateSlide();
+        }
+
+        // ==========================================
+        // Slide 4: ROLLUP SIMULATOR LOGIC
+        // ==========================================
+        let transactions = [];
+        let totalUnbundledCost = 0;
+        let totalBundledCost = 0;
+
+        function addTransaction() {
+            if (transactions.length >= 8) {
+                updateSimMessage("⚠️ Queue is full! Trigger the Rollup to clear the space.", "text-yellow-400");
+                return;
+            }
+
+            const mockAddresses = ['0x4F...a23', '0x9d...741', '0x1C...22B', '0x8e...982', '0x5a...045', '0x2f...118'];
+            const randomAddr = mockAddresses[Math.floor(Math.random() * mockAddresses.length)];
+            const txId = Math.floor(Math.random() * 9000) + 1000;
+            const size = Math.floor(Math.random() * 4) + 1; // mock tx size
+
+            const tx = {
+                id: txId,
+                address: randomAddr,
+                size: size,
+                l1Cost: 15.00, // standard L1 gas fee
+                l2Cost: 0.03  // standard L2 gas fee
+            };
+
+            transactions.push(tx);
+
+            // Remove placeholder if active
+            const placeholder = document.getElementById('emptyPlaceholder');
+            if (placeholder) {
+                placeholder.style.display = 'none';
+            }
+
+            // Add visual item to queue element
+            const queueEl = document.getElementById('txQueue');
+            const txItem = document.createElement('div');
+            txItem.id = `tx-node-${tx.id}`;
+            txItem.className = "bg-slate-900 border border-slate-800 p-2.5 rounded-lg flex flex-col justify-between items-start text-xs font-mono w-[110px] animate-bounce mb-2";
+            txItem.innerHTML = `
+                <div class="flex justify-between items-center w-full">
+                    <span class="text-[10px] text-blue-400">TX #${tx.id}</span>
+                </div>
+                <span class="text-white mt-1 text-[9px]">${tx.address}</span>
+                <span class="text-[10px] text-slate-500 mt-2">Fees: $0.03</span>
+            `;
+            queueEl.appendChild(txItem);
+
+            // Enable Rollup Button
+            document.getElementById('rollupBtn').disabled = false;
+            
+            // Update counter
+            document.getElementById('txCount').innerText = `${transactions.length} Transactions`;
+            updateSimMessage(`Added transaction #${tx.id} from ${tx.address} to queue`, "text-blue-400");
+        }
+
+        function triggerRollup() {
+            if (transactions.length === 0) return;
+
+            updateSimMessage("📦 Compressing data, signing batch cryptography, and posting proof to Ethereum...", "text-yellow-400");
+            document.getElementById('rollupBtn').disabled = true;
+
+            // Compute financial savings
+            let batchL1Unbundled = 0;
+            let batchL2Bundled = 0.15; // fixed rollup posting cost on Ethereum shared among all
+
+            transactions.forEach(t => {
+                batchL1Unbundled += t.l1Cost;
+                batchL2Bundled += t.l2Cost;
+            });
+
+            // Update simulation status
+            setTimeout(() => {
+                // Apply final numbers
+                totalUnbundledCost += batchL1Unbundled;
+                totalBundledCost += batchL2Bundled;
+                
+                const savings = ((1 - (totalBundledCost / totalUnbundledCost)) * 100).toFixed(1);
+
+                document.getElementById('unbundledCost').innerText = `$${totalUnbundledCost.toFixed(2)}`;
+                document.getElementById('bundledCost').innerText = `$${totalBundledCost.toFixed(2)}`;
+                document.getElementById('savedCost').innerText = `${savings}%`;
+
+                // Empty Queue visualization
+                const queueEl = document.getElementById('txQueue');
+                queueEl.innerHTML = '';
+                
+                const placeholder = document.getElementById('emptyPlaceholder');
+                placeholder.style.display = 'flex';
+                queueEl.appendChild(placeholder);
+
+                // Reset queue state
+                transactions = [];
+                document.getElementById('txCount').innerText = `0 Transactions`;
+                
+                updateSimMessage("🎉 Success! Batch posted to Ethereum. Securely settled on Layer 1.", "text-green-400");
+            }, 1800);
+        }
+
+        function updateSimMessage(text, colorClass) {
+            const el = document.getElementById('simMessage');
+            el.className = `text-xs mt-1 transition-all ${colorClass}`;
+            el.innerText = text;
+        }
+    </script>
+</body>
+</html>
